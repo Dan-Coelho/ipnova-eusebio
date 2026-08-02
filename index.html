@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPNova Eusébio — Igreja Presbiteriana Nova Jerusalém</title>
+  <meta name="description" content="Igreja Presbiteriana Nova Jerusalém Eusébio (IPNova Eusébio) — Uma comunidade centrada na Palavra de Deus. Cultos, Escola de Discípulos, Pequenos Grupos e muito mais.">
+  <meta name="keywords" content="Igreja Presbiteriana, IPNova, Eusébio, culto, pequenos grupos, escola de discípulos">
+  <meta name="author" content="IPNova Eusébio">
+  <meta property="og:title" content="IPNova Eusébio — Igreja Presbiteriana Nova Jerusalém">
+  <meta property="og:description" content="Uma comunidade contemporânea, comprometida com o evangelho de Jesus Cristo.">
+  <meta property="og:type" content="website">
+
+  <!-- ═══════════════════════════════════════
+       ASSETS — mesmos CDNs do design system
+  ═══════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ─────────────────────────────────────────
+       DESIGN TOKENS — verbatim do design system
+    ───────────────────────────────────────── */
+    :root {
+      --bg: #0F0F0E;
+      --bg-elevated: #1A1917;
+      --copper: #C17F59;
+      --copper-light: #D4A07A;
+      --sage: #8A9A7B;
+      --cream: #F5F0EB;
+      --text-muted: #9C9789;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background: var(--copper); color: var(--cream); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2C2B27; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--copper); }
+
+    /* ─────────────────────────────────────────
+       CLASSES CSS ORIGINAIS — verbatim
+    ───────────────────────────────────────── */
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-body    { font-family: 'Inter', sans-serif; }
+    .font-manrope { font-family: 'Manrope', sans-serif !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .word-mask  { display: inline-block; overflow: hidden; vertical-align: top; }
+    .word-inner { display: inline-block; transform: translateY(110%); will-change: transform; }
+
+    .clip-reveal { clip-path: inset(100% 0 0 0); will-change: clip-path, transform; }
+
+    /* Nav link glow */
+    .nav-link::after {
+      content: '' !important; position: absolute !important;
+      top: 50% !important; left: 0 !important;
+      width: 0% !important; height: 140% !important;
+      background: rgba(193,127,89,0.4) !important;
+      filter: blur(8px) !important;
+      transform: translateY(-50%) !important;
+      transition: width 0.5s ease-out, opacity 0.4s ease !important;
+      opacity: 0; z-index: -1 !important;
+      pointer-events: none !important; border-radius: 8px !important;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100% !important; opacity: 1 !important; }
+
+    .hover-lift { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+
+    .custom-checkbox input:checked + div { background-color: var(--copper); border-color: var(--copper); }
+    .custom-checkbox input:checked + div svg { opacity: 1; transform: scale(1); }
+
+    .noise-overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .navbar-scrolled {
+      background-color: rgba(15,15,14,0.9) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid rgba(193,127,89,0.2) !important;
+      padding-top: 1rem !important; padding-bottom: 1rem !important;
+    }
+
+    .btn-breathing { position: relative; overflow: hidden; isolation: isolate; }
+    .btn-breathing::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      width: 60px; height: 60px;
+      background: radial-gradient(circle, rgba(193,127,89,0.5) 0%, transparent 70%);
+      transform: translate(-50%,-50%) scale(1);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: -1;
+    }
+    .btn-breathing:hover::before { opacity: 1; animation: breathe 3s infinite ease-in-out; }
+    @keyframes breathe {
+      0%   { transform: translate(-50%,-50%) scale(1);   opacity: 0.4; }
+      50%  { transform: translate(-50%,-50%) scale(2.2); opacity: 0.8; }
+      100% { transform: translate(-50%,-50%) scale(1);   opacity: 0.4; }
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+    .animate-float { animation: float 2.5s infinite ease-in-out; }
+
+    .glow-surface { position: relative; }
+    .glow-surface::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(193,127,89,0.15) 0%, transparent 250px);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 0;
+    }
+    .glow-surface:hover::before { opacity: 1; }
+    .glow-surface > * { position: relative; z-index: 1; }
+    .glow-surface > .absolute { position: absolute; }
+
+    form.form-success .success-message { opacity: 1 !important; pointer-events: auto !important; transform: scale(1) !important; }
+    form.form-success > :not(.success-message) { opacity: 0 !important; pointer-events: none !important; transform: translateY(-10px) !important; transition: all 0.5s ease !important; }
+
+    /* ─────────────────────────────────────────
+       SCROLL OFFSET para âncoras
+    ───────────────────────────────────────── */
+    html { scroll-padding-top: 80px; scroll-behavior: smooth; }
+
+    /* ─────────────────────────────────────────
+       HERO CAROUSEL — layout específico para IPNova
+       (Novo layout, documentado: carrossel de imagens
+        de fundo com versículos centralizados)
+    ───────────────────────────────────────── */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.16,1,0.3,1);
+      will-change: opacity;
+    }
+    .hero-slide.active { opacity: 1; }
+
+    .hero-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transform: scale(1.06);
+      transition: transform 8s ease-out;
+    }
+    .hero-slide.active img { transform: scale(1); }
+
+    /* Dot indicators */
+    .carousel-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(245,240,235,0.3);
+      border: 1px solid rgba(245,240,235,0.3);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .carousel-dot.active {
+      background: var(--copper);
+      border-color: var(--copper);
+      width: 24px;
+      border-radius: 3px;
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #mobile-menu.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+    #mobile-menu.open   { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* Reveal on scroll */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* Section eyebrow */
+    .section-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .section-eyebrow span { display: block; width: 2rem; height: 1px; background: var(--copper); flex-shrink: 0; }
+
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(15,15,14,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(193,127,89,0.2);
+      border-radius: 4px;
+      padding: 3rem;
+      max-width: 600px;
+      width: 90%;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+  </style>
+</head>
+
+<body class="font-body font-light text-base text-[#F5F0EB] bg-[#0F0F0E]">
+
+<!-- Noise texture overlay -->
+<div class="noise-overlay"></div>
+
+<!-- ════════════════════════════════════════════════════════════
+     NAVBAR — fixa no topo com glass effect no scroll
+════════════════════════════════════════════════════════════ -->
+<header>
+  <nav id="navbar"
+       class="fixed top-0 left-0 w-full z-50 transition-all duration-700 py-5 px-6 md:px-12"
+       aria-label="Navegação principal">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+      <!-- Logo -->
+      <a href="#home" id="nav-logo"
+         class="font-display text-xl tracking-[0.15em] font-normal uppercase text-[#F5F0EB] hover:text-[#D4A07A] transition-colors duration-300"
+         aria-label="IPNova Eusébio — Início">
+         <img src="data/logoescurosemfundo.png" alt="Logo IPNova Eusébio" class="w-20 h-auto" loading="lazy">
+        <!-- IPNova <span class="text-[#C17F59]">·</span> Eusébio -->
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden lg:flex items-center gap-8 text-xs tracking-[0.1em] uppercase text-[#F5F0EB]">
+        <a href="#home"         class="nav-link relative transition-colors duration-300 hover:text-[#9C9789] font-manrope">Home</a>
+        <a href="#quem-somos"   class="nav-link relative transition-colors duration-300 hover:text-[#9C9789] font-manrope">Quem Somos</a>
+        <a href="#edd"          class="nav-link relative transition-colors duration-300 hover:text-[#9C9789] font-manrope">EDD</a>
+        <a href="#" id="nav-dizimos"
+                                class="nav-link relative transition-colors duration-300 hover:text-[#9C9789] font-manrope"
+                                onclick="openModal('modal-dizimos'); return false;">Dízimos e Ofertas</a>
+        <a href="#contato"      class="nav-link relative transition-colors duration-300 hover:text-[#9C9789] font-manrope">Contato</a>
+        <a href="#" id="nav-pgs"
+                                class="nav-link relative transition-colors duration-300 hover:text-[#9C9789] font-manrope"
+                                onclick="openModal('modal-pgs'); return false;">Pequenos Grupos</a>
+      </div>
+
+      <!-- CTA button -->
+      <a href="#mapa"
+         class="hidden lg:inline-flex items-center justify-center gap-3 text-xs tracking-[0.1em] uppercase text-[#F5F0EB] px-6 py-3 rounded-full border border-[#C17F59]/30 hover:border-[#C17F59] hover:bg-[#C17F59]/10 transition-all duration-500 font-manrope btn-breathing"
+         id="nav-cta">
+        Venha nos Visitar!
+        <iconify-icon icon="solar:arrow-right-linear" class="text-sm text-[#C17F59]"></iconify-icon>
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="mobile-toggle"
+              class="lg:hidden flex flex-col gap-1.5 p-2 -mr-2"
+              aria-label="Abrir menu" aria-expanded="false">
+        <span class="w-6 h-px bg-[#F5F0EB] transition-all duration-300" id="ham-1"></span>
+        <span class="w-6 h-px bg-[#F5F0EB] transition-all duration-300" id="ham-2"></span>
+        <span class="w-4 h-px bg-[#C17F59] transition-all duration-300" id="ham-3"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu (hidden by default) -->
+    <div id="mobile-menu"
+         class="hidden lg:hidden absolute top-full left-0 w-full bg-[#0F0F0E]/95 backdrop-blur-xl border-b border-[#C17F59]/20 py-6 px-6 md:px-12"
+         aria-hidden="true">
+      <div class="max-w-7xl mx-auto flex flex-col gap-5 text-sm tracking-[0.08em] uppercase text-[#9C9789] font-manrope">
+        <a href="#home"       class="hover:text-[#F5F0EB] transition-colors" onclick="closeMobileMenu()">Home</a>
+        <a href="#quem-somos" class="hover:text-[#F5F0EB] transition-colors" onclick="closeMobileMenu()">Quem Somos</a>
+        <a href="#edd"        class="hover:text-[#F5F0EB] transition-colors" onclick="closeMobileMenu()">EDD</a>
+        <a href="#"           class="hover:text-[#F5F0EB] transition-colors" onclick="openModal('modal-dizimos'); closeMobileMenu(); return false;">Dízimos e Ofertas</a>
+        <a href="#contato"    class="hover:text-[#F5F0EB] transition-colors" onclick="closeMobileMenu()">Contato</a>
+        <a href="#"           class="hover:text-[#F5F0EB] transition-colors" onclick="openModal('modal-pgs'); closeMobileMenu(); return false;">Pequenos Grupos</a>
+        <a href="#mapa"
+           class="mt-2 inline-flex items-center gap-3 text-[#C17F59] hover:text-[#D4A07A] transition-colors"
+           onclick="closeMobileMenu()">
+          Venha nos Visitar!
+          <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════
+     SEÇÃO 1: HERO — Carrossel com 4 slides + versículos
+════════════════════════════════════════════════════════════ -->
+<main>
+<section id="home" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+
+  <!-- CARROSSEL DE IMAGENS DE FUNDO -->
+  <div class="absolute inset-0 z-0" aria-hidden="true">
+
+    <!-- Slide 1 — Culto dominical -->
+    <div class="hero-slide active" data-slide="0">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0F0F0E]/50 via-[#0F0F0E]/20 to-[#0F0F0E] z-10"></div>
+      <img src="assets/culto-adoracao.webp"
+           alt="Culto de Adoração IPNova Eusébio"
+           loading="eager"
+           onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #1A1917 0%, #0F0F0E 100%)'">
+      <!-- Fallback gradient -->
+      <div class="absolute inset-0 bg-gradient-to-br from-[#1A1917] via-[#0F0F0E] to-[#0F0F0E]" style="z-index:-1"></div>
+      <!-- Decorative cross light -->
+      <div class="absolute inset-0 flex items-center justify-center z-5" aria-hidden="true">
+        <div class="w-[1px] h-64 bg-gradient-to-b from-transparent via-[#C17F59]/20 to-transparent"></div>
+        <div class="absolute w-40 h-[1px] bg-gradient-to-r from-transparent via-[#C17F59]/20 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Slide 2 — Palavra -->
+    <div class="hero-slide" data-slide="1">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0F0F0E]/50 via-[#0F0F0E]/20 to-[#0F0F0E] z-10"></div>
+      <img src="assets/culto-oracao.webp"
+           alt="Culto de Oração IPNova Eusébio"
+           loading="lazy"
+           onerror="this.style.display='none'">
+      <div class="absolute inset-0 bg-gradient-to-br from-[#1A1917] via-[#0F0F0E] to-[#0F0F0E]" style="z-index:-1"></div>
+      <div class="absolute inset-0 flex items-center justify-center z-5" aria-hidden="true">
+        <div class="w-[1px] h-64 bg-gradient-to-b from-transparent via-[#8A9A7B]/20 to-transparent"></div>
+        <div class="absolute w-40 h-[1px] bg-gradient-to-r from-transparent via-[#8A9A7B]/20 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Slide 3 — Comunidade -->
+    <div class="hero-slide" data-slide="2">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0F0F0E]/50 via-[#0F0F0E]/20 to-[#0F0F0E] z-10"></div>
+      <img src="assets/comunidade.webp"
+           alt="Comunidade IPNova Eusébio"
+           loading="lazy"
+           onerror="this.style.display='none'">
+      <div class="absolute inset-0 bg-gradient-to-br from-[#1A1917] via-[#0F0F0E] to-[#0F0F0E]" style="z-index:-1"></div>
+      <div class="absolute inset-0 flex items-center justify-center z-5" aria-hidden="true">
+        <div class="w-[1px] h-64 bg-gradient-to-b from-transparent via-[#C17F59]/20 to-transparent"></div>
+        <div class="absolute w-40 h-[1px] bg-gradient-to-r from-transparent via-[#C17F59]/20 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Slide 4 — Pequenos Grupos -->
+    <div class="hero-slide" data-slide="3">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0F0F0E]/50 via-[#0F0F0E]/20 to-[#0F0F0E] z-10"></div>
+      <img src="assets/pequenos-grupos.webp"
+           alt="Pequenos Grupos IPNova Eusébio"
+           loading="lazy"
+           onerror="this.style.display='none'">
+      <div class="absolute inset-0 bg-gradient-to-br from-[#1A1917] via-[#0F0F0E] to-[#0F0F0E]" style="z-index:-1"></div>
+      <div class="absolute inset-0 flex items-center justify-center z-5" aria-hidden="true">
+        <div class="w-[1px] h-64 bg-gradient-to-b from-transparent via-[#D4A07A]/20 to-transparent"></div>
+        <div class="absolute w-40 h-[1px] bg-gradient-to-r from-transparent via-[#D4A07A]/20 to-transparent"></div>
+      </div>
+    </div>
+
+  </div><!-- /carousel bg -->
+
+  <!-- CONTEÚDO DO HERO -->
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full flex flex-col lg:flex-row items-center justify-between gap-12 pt-20">
+
+    <!-- Texto + versículo -->
+    <div class="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left">
+
+      <!-- Badge de evento -->
+      <div class="hero-badge inline-flex items-center gap-2 my-10 px-4 py-2 rounded-full border border-[#C17F59]/40 bg-[#C17F59]/10 backdrop-blur-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#C17F59] animate-pulse"></span>
+        <span class="text-[10px] tracking-[0.18em] uppercase text-[#F5F0EB] font-manrope">
+          IPNOVA — EUSÉBIO
+        </span>
+      </div>
+
+      <!-- Versículos — 1 por slide, trocados via JS -->
+      <div class="hero-verses relative min-h-[240px] md:min-h-[280px] lg:min-h-[320px] w-full">
+
+        <!-- Versículo 1 -->
+        <div class="hero-verse active absolute inset-0 transition-all duration-1000"
+             data-verse="0">
+          <h1 class="font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight font-normal text-[#F5F0EB] mb-4">
+            "Porque Deus amou<br>
+            <em class="text-[#D4A07A] not-italic">o mundo de tal maneira</em>"
+          </h1>
+          <p class="text-sm tracking-[0.15em] uppercase text-[#9C9789] font-manrope">
+            João 3:16
+          </p>
+        </div>
+
+        <!-- Versículo 2 -->
+        <div class="hero-verse absolute inset-0 transition-all duration-1000 opacity-0"
+             data-verse="1">
+          <h1 class="font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight font-normal text-[#F5F0EB] mb-4">
+            "A palavra de Cristo habite<br>
+            <em class="text-[#D4A07A] not-italic">em vós ricamente"</em>
+          </h1>
+          <p class="text-sm tracking-[0.15em] uppercase text-[#9C9789] font-manrope">
+            Colossenses 3:16
+          </p>
+        </div>
+
+        <!-- Versículo 3 -->
+        <div class="hero-verse absolute inset-0 transition-all duration-1000 opacity-0"
+             data-verse="2">
+          <h1 class="font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight font-normal text-[#F5F0EB] mb-4">
+            "Ide por todo o mundo e<br>
+            <em class="text-[#D4A07A] not-italic">pregai o evangelho"</em>
+          </h1>
+          <p class="text-sm tracking-[0.15em] uppercase text-[#9C9789] font-manrope">
+            Marcos 16:15
+          </p>
+        </div>
+
+        <!-- Versículo 4 -->
+        <div class="hero-verse absolute inset-0 transition-all duration-1000 opacity-0"
+             data-verse="3">
+          <h1 class="font-display text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight font-normal text-[#F5F0EB] mb-4">
+            "Buscai primeiro o reino<br>
+            <em class="text-[#D4A07A] not-italic">de Deus e sua justiça"</em>
+          </h1>
+          <p class="text-sm tracking-[0.15em] uppercase text-[#9C9789] font-manrope">
+            Mateus 6:33
+          </p>
+        </div>
+
+      </div><!-- /hero-verses -->
+
+      <!-- CTA button — aponta para #mapa conforme instrução -->
+      <div class="mt-8 flex items-center gap-6">
+        <a href="#mapa"
+           class="hero-cta inline-flex items-center justify-center gap-4 py-4 px-8 bg-[#C17F59] text-[#0F0F0E] text-xs tracking-widest uppercase font-manrope rounded-full shadow-[0_0_20px_rgba(193,127,89,0.3)] hover:bg-[#D4A07A] hover:shadow-[0_0_30px_rgba(212,160,122,0.4)] transition-all duration-500 btn-breathing">
+          <span>Venha nos Visitar!</span>
+          <iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon>
+        </a>
+
+        <a href="#quem-somos"
+           class="hero-cta-sec inline-flex items-center gap-3 text-xs tracking-[0.1em] uppercase text-[#9C9789] hover:text-[#F5F0EB] transition-colors duration-300 font-manrope group">
+          <span>Conhecer mais</span>
+          <div class="w-7 h-7 rounded-full border border-[#C17F59]/30 flex items-center justify-center animate-float group-hover:border-[#C17F59] group-hover:bg-[#C17F59]/10 transition-all duration-500">
+            <iconify-icon icon="solar:arrow-down-linear" style="stroke-width:1.5px;" class="text-sm"></iconify-icon>
+          </div>
+        </a>
+      </div>
+
+    </div><!-- /texto -->
+
+    <!-- Indicadores do carrossel (dots) + info cultos -->
+    <div class="flex lg:flex-col items-center lg:items-end gap-6 lg:gap-8 lg:self-end lg:pb-8">
+
+      <!-- Info cultos — cartão flutuante -->
+      <div class="hidden lg:flex flex-col gap-4 bg-[#1A1917]/70 backdrop-blur-md border border-[#C17F59]/20 rounded-sm p-6 min-w-[200px]">
+        <div class="text-[16px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-1">Cultos</div>
+        <div class="flex flex-col gap-3">
+          <div>
+            <div class="font-display text-2xl text-[#D4A07A] tracking-tight">10<span class="text-base text-[#9C9789] ml-1">h</span>30</div>
+            <div class="text-xs text-[#9C9789] font-manrope tracking-wider mt-0.5">Domingo · Adoração</div>
+          </div>
+          <div class="w-full h-px bg-[#C17F59]/10"></div>
+          <div>
+            <div class="font-display text-2xl text-[#D4A07A] tracking-tight">19<span class="text-base text-[#9C9789] ml-1">h</span>30</div>
+            <div class="text-xs text-[#9C9789] font-manrope tracking-wider mt-0.5">Quarta · Oração</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dots do carrossel -->
+      <div class="flex lg:flex-col items-center gap-2" id="carousel-dots" role="tablist" aria-label="Slides do carrossel">
+        <button class="carousel-dot active" data-target="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+        <button class="carousel-dot" data-target="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+        <button class="carousel-dot" data-target="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+        <button class="carousel-dot" data-target="3" role="tab" aria-selected="false" aria-label="Slide 4"></button>
+      </div>
+
+    </div>
+
+  </div><!-- /hero conteúdo -->
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20 text-[#D4A07A]" aria-hidden="true">
+    <span class="text-[10px] tracking-[0.2em] uppercase font-manrope text-[#7A776A]">Role para baixo</span>
+    <iconify-icon icon="solar:arrow-down-linear" class="text-xl animate-bounce"></iconify-icon>
+  </div>
+
+</section><!-- /hero -->
+
+<!-- ════════════════════════════════════════════════════════════
+     SEÇÃO 2: QUEM SOMOS
+════════════════════════════════════════════════════════════ -->
+<section id="quem-somos" class="relative py-32 md:py-48 bg-[#0F0F0E] overflow-hidden">
+
+  <!-- Texto decorativo de fundo -->
+  <div class="absolute inset-0 flex items-center justify-start pointer-events-none overflow-hidden" aria-hidden="true">
+    <h2 class="font-display text-[18vw] leading-[0.85] tracking-tighter text-transparent whitespace-nowrap select-none"
+        style="-webkit-text-stroke: 1px rgba(193,127,89,0.06);">HISTÓRIA</h2>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <div class="flex flex-col lg:flex-row items-start gap-16 lg:gap-24">
+
+      <!-- Coluna de texto -->
+      <div class="flex-1 reveal-up">
+        <div class="section-eyebrow">
+          <span></span>Nossa Igreja
+        </div>
+
+        <h2 class="font-display text-4xl md:text-6xl tracking-tight font-normal text-[#F5F0EB] leading-[1.05] mb-8">
+          Um pouco da nossa
+          <em class="text-[#D4A07A] not-italic block">história</em>
+        </h2>
+
+        <div class="space-y-6 text-[#9C9789] font-manrope text-base leading-relaxed max-w-xl">
+          <p>
+            A Igreja Presbiteriana Nova Jerusalém Eusébio é congregação que nasceu do trabalho
+            missionário da IPNJ Fortaleza — filiada à Igreja Presbiteriana do Brasil (IPB).
+            Fundada em <strong class="text-[#F5F0EB] font-medium">08 de janeiro de 2023</strong>, a IPNOVA-EUSÉBIO é uma comunidade centrada na
+            Palavra de Deus, que prioriza relacionamentos em Pequenos Grupos como exercício
+            pleno de sua missão.
+          </p>
+          <p>
+            Nos reunimos para celebrações públicas no município do Eusébio sendo um culto de
+            Adoração aos <strong class="text-[#F5F0EB] font-medium">Domingos — 10:30</strong> e um culto de Oração às
+            <strong class="text-[#F5F0EB] font-medium">Quartas-feiras — 19:30</strong>.
+          </p>
+        </div>
+
+        <!-- Declaração de visão -->
+        <div class="mt-12 pl-6 border-l border-[#C17F59]/30 reveal-up">
+          <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-4">Nossa Visão</div>
+          <p class="font-display text-2xl md:text-3xl text-[#F5F0EB] leading-[1.2] tracking-tight">
+            &ldquo;Uma comunidade contemporânea, comprometida com o evangelho
+            de Jesus Cristo, que encoraja e capacita seus membros a viverem de forma
+            integral os valores do <em class="text-[#D4A07A]">Reino de Deus</em>&rdquo;
+          </p>
+        </div>
+      </div>
+
+      <!-- Coluna de cards informativos -->
+      <div class="w-full lg:w-auto lg:min-w-[280px] flex flex-col gap-4 reveal-up">
+
+        <!-- Card: Fundação -->
+        <div class="glow-surface relative p-8 border border-[#C17F59]/20 rounded-sm bg-[#1A1917]/50 backdrop-blur-md hover:border-[#C17F59]/50 transition-all duration-700 overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#C17F59]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+          <div class="relative z-10">
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-2">Fundação</div>
+            <div class="font-display text-4xl text-[#D4A07A] tracking-tight">2023</div>
+            <div class="text-sm text-[#9C9789] font-manrope mt-1">08 de Janeiro</div>
+          </div>
+        </div>
+
+        <!-- Card: Membros -->
+        <div class="glow-surface relative p-8 border border-[#C17F59]/20 rounded-sm bg-[#1A1917]/50 backdrop-blur-md hover:border-[#C17F59]/50 transition-all duration-700 overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#8A9A7B]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+          <div class="relative z-10">
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#8A9A7B] font-manrope mb-2">Membros</div>
+            <div class="font-display text-4xl text-[#D4A07A] tracking-tight">~120</div>
+            <div class="text-sm text-[#9C9789] font-manrope mt-1">Membros ativos</div>
+          </div>
+        </div>
+
+        <!-- Card: Cultos por semana -->
+        <div class="glow-surface relative p-8 border border-[#C17F59]/20 rounded-sm bg-[#1A1917]/50 backdrop-blur-md hover:border-[#C17F59]/50 transition-all duration-700 overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#C17F59]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+          <div class="relative z-10">
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-2">Cultos / semana</div>
+            <div class="font-display text-4xl text-[#D4A07A] tracking-tight">2</div>
+            <div class="text-sm text-[#9C9789] font-manrope mt-1">Dom 10h30 · Qua 19h30</div>
+          </div>
+        </div>
+
+      </div><!-- /cards -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SEÇÃO 3: EDD — Escola de Discípulos
+════════════════════════════════════════════════════════════ -->
+<section id="edd" class="relative py-32 md:py-48 bg-[#0F0F0E] border-t border-[#C17F59]/10 overflow-hidden">
+
+  <!-- Glow de fundo -->
+  <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(193,127,89,0.05)_0%,transparent_70%)] pointer-events-none" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+
+      <!-- Coluna: texto -->
+      <div class="reveal-up">
+        <div class="section-eyebrow">
+          <span></span>Formação
+        </div>
+
+        <h2 class="font-display text-4xl md:text-6xl tracking-tight font-normal text-[#F5F0EB] leading-[1.05] mb-8">
+          Escola de
+          <em class="text-[#D4A07A] not-italic block">Discípulos</em>
+        </h2>
+
+        <div class="space-y-5 text-[#9C9789] font-manrope text-base leading-relaxed">
+          <p>
+            A Escola de Discípulos é um curso que oferece uma trilha de crescimento bíblico e
+            espiritual para fortalecer os cristãos e capacitá-los a discernir a voz de Deus
+            em Sua Palavra.
+          </p>
+          <p>
+            O currículo completo compreenderá <strong class="text-[#F5F0EB] font-medium">11 módulos</strong> e visa a formação integral do
+            discípulo, abrangendo o pensar, sentir e agir, e busca formar discípulos que
+            reflitam o caráter de Cristo em todas as áreas da vida.
+          </p>
+          <p>
+            Iniciamos o segundo semestre de 2026 com o seguinte tema:
+          </p>
+        </div>
+
+        <!-- Destaque: tema atual -->
+        <div class="mt-8 p-6 border border-[#C17F59]/20 rounded-sm bg-[#1A1917]/60 backdrop-blur-sm glow-surface overflow-hidden relative group">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#C17F59]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+          <div class="relative z-10">
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-3">Tema · 2º Semestre 2026</div>
+            <p class="font-display text-2xl md:text-3xl text-[#F5F0EB] leading-[1.2]">
+              Estudo do livro
+              <em class="text-[#D4A07A]">Atos dos Apóstolos</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- Botão de inscrição -->
+        <div class="mt-10">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSemTcGVNUMnLf8yNcmeEt67wehI_KxRBgjQ1Fr9R-xt6dDTvA/viewform"
+             target="_blank" rel="noopener noreferrer"
+             id="edd-inscricao-btn"
+             class="inline-flex items-center justify-center gap-4 py-4 px-8 bg-[#C17F59] text-[#0F0F0E] text-xs tracking-widest uppercase font-manrope rounded-full shadow-[0_0_20px_rgba(193,127,89,0.3)] hover:bg-[#D4A07A] hover:shadow-[0_0_30px_rgba(212,160,122,0.4)] transition-all duration-500 btn-breathing">
+            <span>Fazer Inscrição</span>
+            <iconify-icon icon="solar:arrow-right-up-linear" class="text-lg"></iconify-icon>
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna: grid de módulos -->
+      <div class="reveal-up">
+        <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-6">Currículo — 11 Módulos</div>
+
+        <div class="space-y-3">
+          <!-- Módulos -->
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/50 w-8">01</span>
+              <span class="text-sm text-[#F5F0EB] font-manrope group-hover:text-[#D4A07A] transition-colors">Fundamentos da Fé</span>
+            </div>
+            <iconify-icon icon="solar:check-circle-linear" class="text-[#C17F59] text-lg opacity-0 group-hover:opacity-100 transition-opacity"></iconify-icon>
+          </div>
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/50 w-8">02</span>
+              <span class="text-sm text-[#F5F0EB] font-manrope group-hover:text-[#D4A07A] transition-colors">Estudo Bíblico</span>
+            </div>
+            <iconify-icon icon="solar:check-circle-linear" class="text-[#C17F59] text-lg opacity-0 group-hover:opacity-100 transition-opacity"></iconify-icon>
+          </div>
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/50 w-8">03</span>
+              <span class="text-sm text-[#F5F0EB] font-manrope group-hover:text-[#D4A07A] transition-colors">Vida de Oração</span>
+            </div>
+            <iconify-icon icon="solar:check-circle-linear" class="text-[#C17F59] text-lg opacity-0 group-hover:opacity-100 transition-opacity"></iconify-icon>
+          </div>
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/50 w-8">04</span>
+              <span class="text-sm text-[#F5F0EB] font-manrope group-hover:text-[#D4A07A] transition-colors">Discipulado e Missão</span>
+            </div>
+            <iconify-icon icon="solar:check-circle-linear" class="text-[#C17F59] text-lg opacity-0 group-hover:opacity-100 transition-opacity"></iconify-icon>
+          </div>
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/50 w-8">05</span>
+              <span class="text-sm text-[#F5F0EB] font-manrope group-hover:text-[#D4A07A] transition-colors">Igreja e Comunidade</span>
+            </div>
+            <iconify-icon icon="solar:check-circle-linear" class="text-[#C17F59] text-lg opacity-0 group-hover:opacity-100 transition-opacity"></iconify-icon>
+          </div>
+
+          <!-- Tema atual — destacado -->
+          <div class="group border-b border-[#C17F59]/30 py-4 flex items-center justify-between bg-[#C17F59]/8 px-4 -mx-4 rounded-sm cursor-default border border-[#C17F59]/20">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59] w-8">06</span>
+              <div>
+                <span class="text-sm text-[#D4A07A] font-manrope font-medium">Atos dos Apóstolos</span>
+                <span class="ml-3 text-[9px] tracking-[0.15em] uppercase text-[#C17F59] font-manrope border border-[#C17F59]/40 px-2 py-0.5 rounded-full">Atual</span>
+              </div>
+            </div>
+            <iconify-icon icon="solar:check-circle-linear" class="text-[#C17F59] text-lg"></iconify-icon>
+          </div>
+
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/30 w-8">07</span>
+              <span class="text-sm text-[#7A776A] font-manrope">Ética Cristã</span>
+            </div>
+          </div>
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/30 w-8">08</span>
+              <span class="text-sm text-[#7A776A] font-manrope">Família e Sociedade</span>
+            </div>
+          </div>
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/30 w-8">09</span>
+              <span class="text-sm text-[#7A776A] font-manrope">Escatologia</span>
+            </div>
+          </div>
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/30 w-8">10</span>
+              <span class="text-sm text-[#7A776A] font-manrope">Teologia Sistemática</span>
+            </div>
+          </div>
+          <div class="group border-b border-[#C17F59]/10 py-4 flex items-center justify-between hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm cursor-default">
+            <div class="flex items-center gap-4">
+              <span class="font-display text-sm text-[#C17F59]/30 w-8">11</span>
+              <span class="text-sm text-[#7A776A] font-manrope">Liderança Cristã</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SEÇÃO 4: CONTATO
+════════════════════════════════════════════════════════════ -->
+<section id="contato" class="relative py-32 md:py-48 bg-[#0F0F0E] border-t border-[#C17F59]/10 overflow-hidden">
+
+  <!-- Glow esquerdo -->
+  <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(193,127,89,0.04)_0%,transparent_70%)] pointer-events-none" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+
+      <!-- Coluna: info -->
+      <div class="reveal-up">
+        <div class="section-eyebrow">
+          <span></span>Fale Conosco
+        </div>
+
+        <h2 class="font-display text-4xl md:text-6xl tracking-tight font-normal text-[#F5F0EB] leading-[1.05] mb-8">
+          Venha fazer
+          <em class="text-[#D4A07A] not-italic block">parte</em>
+        </h2>
+
+        <p class="text-[#9C9789] font-manrope text-base leading-relaxed max-w-md mb-10">
+          Estamos aqui para receber você. Seja com uma dúvida, um pedido de oração
+          ou apenas para conhecer mais sobre a nossa comunidade, entre em contato.
+        </p>
+
+        <!-- Imagem ilustrativa -->
+        <div class="relative overflow-hidden rounded-sm border border-[#C17F59]/15 aspect-[4/3] clip-reveal">
+          <img src="assets/contato-comunidade.webp"
+               alt="Comunidade IPNova Eusébio reunida"
+               class="w-full h-full object-cover opacity-70"
+               loading="lazy"
+               onerror="this.style.display='none'">
+          <!-- Fallback -->
+          <div class="absolute inset-0 bg-gradient-to-br from-[#1A1917] to-[#0F0F0E] flex items-center justify-center" id="contato-fallback">
+            <div class="text-center">
+              <iconify-icon icon="solar:buildings-2-linear" class="text-6xl text-[#C17F59]/30 mb-4"></iconify-icon>
+              <div class="text-xs tracking-[0.2em] uppercase text-[#7A776A] font-manrope">IPNova · Eusébio</div>
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0F0F0E]/60 to-transparent"></div>
+          <!-- Cultos info sobre imagem -->
+          <div class="absolute bottom-6 left-6 right-6">
+            <div class="flex items-center gap-4">
+              <div class="px-3 py-1.5 rounded-full border border-[#C17F59]/40 bg-[#0F0F0E]/60 backdrop-blur-sm">
+                <span class="text-xs text-[#D4A07A] font-manrope tracking-wider">Dom · 10h30</span>
+              </div>
+              <div class="px-3 py-1.5 rounded-full border border-[#8A9A7B]/40 bg-[#0F0F0E]/60 backdrop-blur-sm">
+                <span class="text-xs text-[#8A9A7B] font-manrope tracking-wider">Qua · 19h30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna: formulário -->
+      <div class="reveal-up">
+        <form id="contato-form" class="relative space-y-8" novalidate>
+
+          <!-- ── Web3Forms: campos obrigatórios ─────────────────────────
+               PASSO 1: Acesse https://web3forms.com e informe o e-mail
+                        da igreja para receber a sua Access Key gratuita.
+               PASSO 2: Substitua "SUA_ACCESS_KEY_AQUI" abaixo pela chave.
+          ────────────────────────────────────────────────────────────── -->
+          <input type="hidden" name="access_key" value="SUA_ACCESS_KEY_AQUI">
+          <input type="hidden" name="subject"    value="Novo contato pelo site — IPNova Eusébio">
+          <input type="hidden" name="from_name"  value="Site IPNova Eusébio">
+          <!-- Impede spam via honeypot (bot preenche, humano não) -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1">
+
+          <!-- Mensagem de sucesso -->
+          <div class="success-message absolute inset-0 flex flex-col items-center justify-center text-center opacity-0 pointer-events-none transform scale-95 transition-all duration-500">
+            <iconify-icon icon="solar:check-circle-linear" class="text-5xl text-[#C17F59] mb-4"></iconify-icon>
+            <h3 class="font-display text-2xl text-[#F5F0EB] mb-2">Mensagem enviada!</h3>
+            <p class="text-sm text-[#9C9789] font-manrope">Em breve entraremos em contato.</p>
+          </div>
+
+          <!-- Nome -->
+          <div class="relative">
+            <input type="text" id="contact-nome" name="nome" required autocomplete="name"
+                   class="w-full bg-transparent border-b border-[#C17F59]/30 py-3 text-sm focus:outline-none focus:border-[#C17F59] transition-colors peer placeholder-transparent text-[#F5F0EB] font-manrope"
+                   placeholder="Nome">
+            <label for="contact-nome"
+                   class="absolute left-0 top-3 text-sm text-[#9C9789] transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#C17F59] peer-valid:-top-4 peer-valid:text-xs font-manrope pointer-events-none">
+              Seu Nome
+            </label>
+          </div>
+
+          <!-- Telefone -->
+          <div class="relative">
+            <input type="tel" id="contact-tel" name="telefone" autocomplete="tel"
+                   class="w-full bg-transparent border-b border-[#C17F59]/30 py-3 text-sm focus:outline-none focus:border-[#C17F59] transition-colors peer placeholder-transparent text-[#F5F0EB] font-manrope"
+                   placeholder="Telefone">
+            <label for="contact-tel"
+                   class="absolute left-0 top-3 text-sm text-[#9C9789] transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#C17F59] peer-valid:-top-4 peer-valid:text-xs font-manrope pointer-events-none">
+              Telefone (WhatsApp)
+            </label>
+          </div>
+
+          <!-- Email -->
+          <div class="relative">
+            <input type="email" id="contact-email" name="email" required autocomplete="email"
+                   class="w-full bg-transparent border-b border-[#C17F59]/30 py-3 text-sm focus:outline-none focus:border-[#C17F59] transition-colors peer placeholder-transparent text-[#F5F0EB] font-manrope"
+                   placeholder="Email">
+            <label for="contact-email"
+                   class="absolute left-0 top-3 text-sm text-[#9C9789] transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#C17F59] peer-valid:-top-4 peer-valid:text-xs font-manrope pointer-events-none">
+              E-mail
+            </label>
+          </div>
+
+          <!-- Assunto -->
+          <div class="relative group/select">
+            <select id="contact-assunto" name="assunto"
+                    class="w-full bg-transparent border-b border-[#C17F59]/30 py-3 text-sm text-[#F5F0EB] focus:outline-none focus:border-[#C17F59] transition-colors appearance-none cursor-pointer font-manrope peer">
+              <option value="" disabled selected hidden></option>
+              <option value="visita" class="bg-[#1A1917] text-[#F5F0EB]">Quero visitar a Igreja</option>
+              <option value="oracao" class="bg-[#1A1917] text-[#F5F0EB]">Pedido de Oração</option>
+              <option value="edd" class="bg-[#1A1917] text-[#F5F0EB]">Escola de Discípulos (EDD)</option>
+              <option value="pgs" class="bg-[#1A1917] text-[#F5F0EB]">Pequenos Grupos</option>
+              <option value="outro" class="bg-[#1A1917] text-[#F5F0EB]">Outro assunto</option>
+            </select>
+            <label for="contact-assunto"
+                   class="absolute left-0 top-3 text-sm text-[#9C9789] transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#C17F59] peer-valid:-top-4 peer-valid:text-xs font-manrope pointer-events-none">
+              Assunto
+            </label>
+            <iconify-icon icon="solar:alt-arrow-down-linear" class="absolute right-0 top-4 text-[#9C9789] pointer-events-none group-hover/select:text-[#C17F59] transition-colors"></iconify-icon>
+          </div>
+
+          <!-- Mensagem -->
+          <div class="relative">
+            <textarea id="contact-msg" name="mensagem" rows="3"
+                      class="w-full bg-transparent border-b border-[#C17F59]/30 py-3 text-sm focus:outline-none focus:border-[#C17F59] transition-colors peer placeholder-transparent text-[#F5F0EB] font-manrope resize-none"
+                      placeholder="Mensagem"></textarea>
+            <label for="contact-msg"
+                   class="absolute left-0 top-3 text-sm text-[#9C9789] transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#C17F59] peer-valid:-top-4 peer-valid:text-xs font-manrope pointer-events-none">
+              Sua Mensagem
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <div class="pt-4">
+            <button type="submit" id="contato-submit"
+                    class="flex items-center gap-3 text-xs tracking-widest uppercase text-[#F5F0EB] hover:text-[#D4A07A] transition-colors group/btn">
+              <span class="font-manrope">Enviar Mensagem</span>
+              <div class="w-8 h-8 rounded-full border border-[#C17F59]/30 flex items-center justify-center group-hover/btn:bg-[#C17F59]/10 group-hover/btn:border-[#C17F59] transition-all duration-500">
+                <iconify-icon icon="solar:arrow-right-linear" style="stroke-width:1.5px;" class="text-lg transition-transform group-hover/btn:translate-x-1"></iconify-icon>
+              </div>
+            </button>
+          </div>
+
+        </form><!-- /form -->
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SEÇÃO 5: MAPA
+════════════════════════════════════════════════════════════ -->
+<section id="mapa" class="relative py-0 bg-[#0F0F0E] border-t border-[#C17F59]/10 overflow-hidden">
+
+  <!-- Cabeçalho do mapa -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-10 reveal-up">
+    <div class="section-eyebrow">
+      <span></span>Localização
+    </div>
+    <div class="flex flex-col md:flex-row md:items-end gap-6 justify-between">
+      <h2 class="font-display text-4xl md:text-5xl tracking-tight font-normal text-[#F5F0EB] leading-[1.05]">
+        Nos encontre em
+        <em class="text-[#D4A07A] not-italic">Eusébio</em>
+      </h2>
+      <a href="https://www.google.com/maps/place/R.+Sebasti%C3%A3o+Queiroz,+111+-+Centro,+Eus%C3%A9bio+-+CE,+61760-000"
+         target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-3 text-xs tracking-[0.1em] uppercase text-[#C17F59] hover:text-[#D4A07A] transition-colors group w-max font-manrope">
+        <span>Abrir no Google Maps</span>
+        <iconify-icon icon="solar:arrow-right-up-linear" style="stroke-width:1.5px;" class="text-lg transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"></iconify-icon>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mapa embed -->
+  <div class="relative w-full" style="height: 500px;">
+    <!-- Overlay sutil nas bordas -->
+    <div class="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[#0F0F0E] to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-[#0F0F0E] to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-[#0F0F0E] to-transparent z-10 pointer-events-none"></div>
+
+    <iframe
+      id="mapa-embed"
+      title="Mapa de localização da IPNova Eusébio — R. Sebastião Queiroz, 111, Centro, Eusébio-CE"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.3!2d-38.4544!3d-3.8894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sR.+Sebasti%C3%A3o+Queiroz%2C+111+-+Centro%2C+Eus%C3%A9bio+-+CE!5e0!3m2!1spt-BR!2sbr!4v1700000000001!5m2!1spt-BR!2sbr"
+      width="100%"
+      height="100%"
+      style="border:0; filter: grayscale(60%) invert(5%) brightness(0.85) contrast(1.1);"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <!-- Endereço card -->
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-10">
+    <div class="flex flex-col md:flex-row gap-4">
+      <div class="glow-surface relative flex-1 p-6 border border-[#C17F59]/20 rounded-sm bg-[#1A1917]/50 backdrop-blur-md hover:border-[#C17F59]/40 transition-all duration-700 overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#C17F59]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+        <div class="relative z-10 flex items-start gap-4">
+          <iconify-icon icon="solar:map-point-linear" class="text-2xl text-[#C17F59] flex-shrink-0 mt-0.5"></iconify-icon>
+          <div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-1">Endereço</div>
+            <div class="text-sm text-[#F5F0EB] font-manrope">R. Sebastião Queiroz, 111</div>
+            <div class="text-xs text-[#9C9789] font-manrope mt-0.5">Centro · Eusébio — CE · 61760-000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glow-surface relative flex-1 p-6 border border-[#C17F59]/20 rounded-sm bg-[#1A1917]/50 backdrop-blur-md hover:border-[#C17F59]/40 transition-all duration-700 overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#8A9A7B]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+        <div class="relative z-10 flex items-start gap-4">
+          <iconify-icon icon="solar:clock-circle-linear" class="text-2xl text-[#8A9A7B] flex-shrink-0 mt-0.5"></iconify-icon>
+          <div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#8A9A7B] font-manrope mb-1">Horários</div>
+            <div class="text-sm text-[#F5F0EB] font-manrope">Domingo · 10h30 — Adoração</div>
+            <div class="text-sm text-[#F5F0EB] font-manrope mt-1">Quarta · 19h30 — Oração</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glow-surface relative flex-1 p-6 border border-[#C17F59]/20 rounded-sm bg-[#1A1917]/50 backdrop-blur-md hover:border-[#C17F59]/40 transition-all duration-700 overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#C17F59]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+        <div class="relative z-10 flex items-start gap-4">
+          <iconify-icon icon="solar:user-hands-linear" class="text-2xl text-[#C17F59] flex-shrink-0 mt-0.5"></iconify-icon>
+          <div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-1">Pastor</div>
+            <div class="text-sm text-[#F5F0EB] font-manrope">Pr. Gabriel Brasil</div>
+            <div class="text-xs text-[#9C9789] font-manrope mt-1">Pastor Titular</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer class="bg-[#0F0F0E] py-14 border-t border-[#C17F59]/10">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+
+      <!-- Logo -->
+      <a href="#home"
+         class="font-display text-2xl tracking-[0.15em] font-normal uppercase text-[#F5F0EB] hover:text-[#D4A07A] transition-colors duration-300">
+         <img src="data/logoescurosemfundo.png" alt="Logo da IPNova Eusébio" class="w-32 h-auto" loading="lazy">
+        <!-- IPNova <span class="text-[#C17F59]">&middot;</span> Eusébio -->
+      </a>
+
+      <!-- Copyright -->
+      <p class="text-xs text-[#7A776A] font-manrope tracking-wide text-center">
+        &copy; 2026 IPNova. Todos os direitos reservados.
+      </p>
+
+      <!-- Redes sociais -->
+      <div class="flex items-center gap-4">
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/ipnovaeusebio/"
+           target="_blank" rel="noopener noreferrer"
+           id="footer-instagram"
+           aria-label="Instagram da IPNova Eusébio"
+           class="w-10 h-10 rounded-full border border-[#C17F59]/30 flex items-center justify-center text-[#9C9789] hover:text-[#F5F0EB] hover:bg-[#C17F59]/10 hover:border-[#C17F59] transition-all duration-500 overflow-hidden relative group">
+          <iconify-icon icon="ion:logo-instagram" class="text-xl absolute transition-transform duration-500 group-hover:translate-x-full group-hover:-translate-y-full"></iconify-icon>
+          <iconify-icon icon="ion:logo-instagram" class="text-xl absolute -translate-x-full translate-y-full transition-transform duration-500 group-hover:translate-x-0 group-hover:translate-y-0"></iconify-icon>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://www.youtube.com/@IgrejaPresbiterianaNovaEus%C3%A9bio"
+           target="_blank" rel="noopener noreferrer"
+           id="footer-youtube"
+           aria-label="YouTube da IPNova Eusébio"
+           class="w-10 h-10 rounded-full border border-[#C17F59]/30 flex items-center justify-center text-[#9C9789] hover:text-[#F5F0EB] hover:bg-[#C17F59]/10 hover:border-[#C17F59] transition-all duration-500 overflow-hidden relative group">
+          <iconify-icon icon="ion:logo-youtube" class="text-xl absolute transition-transform duration-500 group-hover:translate-x-full group-hover:-translate-y-full"></iconify-icon>
+          <iconify-icon icon="ion:logo-youtube" class="text-xl absolute -translate-x-full translate-y-full transition-transform duration-500 group-hover:translate-x-0 group-hover:translate-y-0"></iconify-icon>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="mt-8 h-px bg-[#C17F59]/8"></div>
+
+    <!-- Bottom row
+    <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] tracking-[0.12em] uppercase text-[#7A776A] font-manrope">
+      <span>Igreja Presbiteriana Nova Jerusalém Eusébio · IPB</span>
+      <div class="flex gap-6">
+        <a href="#quem-somos" class="hover:text-[#9C9789] transition-colors">Quem Somos</a>
+        <a href="#edd" class="hover:text-[#9C9789] transition-colors">EDD</a>
+        <a href="#contato" class="hover:text-[#9C9789] transition-colors">Contato</a>
+      </div>
+    </div> -->
+
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════
+     MODAL: DÍZIMOS E OFERTAS - será implementada na Parte 3
+     MODAL: PEQUENOS GRUPOS - será implementada na Parte 3
+════════════════════════════════════════════════════════════ -->
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════════════════ -->
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── Navbar glass effect on scroll ──────────────────── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('navbar-scrolled');
+    } else {
+      navbar.classList.remove('navbar-scrolled');
+    }
+  }, { passive: true });
+
+  /* ── Mobile menu toggle ──────────────────────────────── */
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileMenu   = document.getElementById('mobile-menu');
+  const ham1 = document.getElementById('ham-1');
+  const ham2 = document.getElementById('ham-2');
+  const ham3 = document.getElementById('ham-3');
+  let menuOpen = false;
+
+  function closeMobileMenu() {
+    menuOpen = false;
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('open');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    ham1.style.transform = '';
+    ham2.style.opacity = '';
+    ham3.style.transform = '';
+    ham3.style.width = '';
+  }
+
+  mobileToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      mobileMenu.classList.remove('hidden');
+      setTimeout(() => mobileMenu.classList.add('open'), 10);
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileToggle.setAttribute('aria-expanded', 'true');
+      ham1.style.transform = 'rotate(45deg) translate(3px, 3px)';
+      ham2.style.opacity = '0';
+      ham3.style.transform = 'rotate(-45deg) translate(3px, -3px)';
+      ham3.style.width = '24px';
+    } else {
+      closeMobileMenu();
+    }
+  });
+
+  /* ── Hero Carousel ───────────────────────────────────── */
+  const slides  = document.querySelectorAll('.hero-slide');
+  const verses  = document.querySelectorAll('.hero-verse');
+  const dots    = document.querySelectorAll('.carousel-dot');
+  let current   = 0;
+  let autoTimer = null;
+
+  function goToSlide(idx) {
+    // Slides de fundo
+    slides[current].classList.remove('active');
+    verses[current].classList.remove('active');
+    verses[current].classList.add('opacity-0');
+    dots[current].classList.remove('active');
+    dots[current].setAttribute('aria-selected', 'false');
+
+    current = idx;
+
+    slides[current].classList.add('active');
+    verses[current].classList.add('active');
+    verses[current].classList.remove('opacity-0');
+    dots[current].classList.add('active');
+    dots[current].setAttribute('aria-selected', 'true');
+  }
+
+  function nextSlide() {
+    goToSlide((current + 1) % slides.length);
+  }
+
+  function startAuto() {
+    autoTimer = setInterval(nextSlide, 6000);
+  }
+  function stopAuto() {
+    if (autoTimer) clearInterval(autoTimer);
+  }
+
+  // Dot click
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      stopAuto();
+      goToSlide(parseInt(dot.dataset.target));
+      startAuto();
+    });
+  });
+
+  startAuto();
+
+  /* ── Formulário de Contato — Web3Forms ──────────────────── */
+  const contatoForm = document.getElementById('contato-form');
+  const submitBtn   = document.getElementById('contato-submit');
+
+  if (contatoForm) {
+    contatoForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const nome  = document.getElementById('contact-nome').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      if (!nome || !email) return;
+
+      // Estado: loading
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'Enviando...';
+      }
+
+      const formData = new FormData(contatoForm);
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        const json = await response.json();
+
+        if (response.ok && json.success) {
+          // Sucesso: exibe mensagem e limpa form
+          contatoForm.classList.add('form-success');
+          setTimeout(() => {
+            contatoForm.classList.remove('form-success');
+            contatoForm.reset();
+          }, 5000);
+        } else {
+          // Erro vindo da API (ex.: access_key inválida)
+          const msg = json.message || 'Erro ao enviar. Tente novamente.';
+          alert('\u26a0\ufe0f ' + msg);
+        }
+
+      } catch (err) {
+        // Erro de rede
+        alert('\u26a0\ufe0f Falha de conex\u00e3o. Verifique sua internet e tente novamente.');
+
+      } finally {
+        // Restaura o botão independente do resultado
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.querySelector('span').textContent = 'Enviar Mensagem';
+        }
+      }
+    });
+  }
+
+  /* ── GSAP Hero entrance ──────────────────────────────── */
+  gsap.from('.hero-badge',    { y: 20, autoAlpha: 0, duration: 0.8, ease: 'power3.out', delay: 0.2 });
+  gsap.from('.hero-verse.active h1', { y: 40, autoAlpha: 0, duration: 1.2, ease: 'power3.out', delay: 0.4 });
+  gsap.from('.hero-verse.active p',  { y: 20, autoAlpha: 0, duration: 0.8, ease: 'power3.out', delay: 0.7 });
+  gsap.from('.hero-cta',     { y: 20, autoAlpha: 0, duration: 0.8, ease: 'power3.out', delay: 0.9 });
+  gsap.from('.hero-cta-sec', { y: 20, autoAlpha: 0, duration: 0.8, ease: 'power3.out', delay: 1.0 });
+
+  /* ── Scroll reveal utility ───────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal-up');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  /* ── Modal helpers (usados nas Partes 2 e 3) ────────── */
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (m) {
+      m.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  function closeModal(id) {
+    const m = document.getElementById(id);
+    if (m) {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  // Close on backdrop click
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('modal-overlay')) {
+      e.target.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+  /* ── Glow surface mouse tracking — inclui novas seções ── */
+  document.querySelectorAll('.glow-surface').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      el.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  });
+
+  /* ── Scroll reveal para TODAS as seções ───────────────── */
+  const allRevealEls = document.querySelectorAll('.reveal-up');
+  const revealObs2 = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObs2.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  allRevealEls.forEach(el => revealObs2.observe(el));
+
+  /* ── clip-reveal via ScrollTrigger (imagem contato) ───── */
+  gsap.utils.toArray('.clip-reveal').forEach(el => {
+    gsap.fromTo(el,
+      { clipPath: 'inset(100% 0 0 0)' },
+      { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      }
+    );
+  });
+
+  /* ── Copiar chave PIX ─────────────────────────────────── */
+  function copiarPix() {
+    navigator.clipboard.writeText('85999297444').then(() => {
+      const btn  = document.getElementById('copy-pix-btn');
+      const txt  = document.getElementById('copy-pix-text');
+      txt.textContent = 'Copiado!';
+      btn.style.color = '#D4A07A';
+      setTimeout(() => { txt.textContent = 'Copiar'; btn.style.color = ''; }, 2000);
+    }).catch(() => {
+      const txt = document.getElementById('copy-pix-text');
+      txt.textContent = '85999297444';
+      setTimeout(() => { txt.textContent = 'Copiar'; }, 3000);
+    });
+  }
+</script>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     MODAL: DÍZIMOS E OFERTAS
+     Acionado pelo link de navegação via openModal('modal-dizimos')
+════════════════════════════════════════════════════════════ -->
+<div id="modal-dizimos" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dizimos-title">
+  <div class="modal-box max-w-lg w-full" style="max-height:90vh;overflow-y:auto;">
+
+    <!-- Fechar -->
+    <button onclick="closeModal('modal-dizimos')"
+            aria-label="Fechar modal"
+            class="absolute top-4 right-4 w-9 h-9 rounded-full border border-[#C17F59]/30 flex items-center justify-center text-[#9C9789] hover:text-[#F5F0EB] hover:border-[#C17F59] hover:bg-[#C17F59]/10 transition-all duration-300">
+      <iconify-icon icon="solar:close-circle-linear" class="text-lg"></iconify-icon>
+    </button>
+
+    <!-- Eyebrow -->
+    <div class="section-eyebrow">
+      <span></span>Contribuições
+    </div>
+
+    <h2 id="dizimos-title" class="font-display text-3xl md:text-4xl tracking-tight font-normal text-[#F5F0EB] leading-[1.05] mb-8">
+      Dízimos e
+      <em class="text-[#D4A07A] not-italic">Ofertas</em>
+    </h2>
+
+    <!-- Dados bancários -->
+    <div class="space-y-4 mb-10">
+
+      <!-- Banco -->
+      <div class="p-5 border border-[#C17F59]/20 rounded-sm bg-[#0F0F0E]/60 glow-surface overflow-hidden relative group">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#C17F59]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+        <div class="relative z-10">
+          <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-1">Banco</div>
+          <div class="font-display text-2xl text-[#F5F0EB] tracking-tight">Itaú</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Agência -->
+        <div class="p-5 border border-[#C17F59]/20 rounded-sm bg-[#0F0F0E]/60">
+          <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-1">Agência</div>
+          <div class="font-display text-2xl text-[#F5F0EB] tracking-tight">4445</div>
+        </div>
+        <!-- C/C -->
+        <div class="p-5 border border-[#C17F59]/20 rounded-sm bg-[#0F0F0E]/60">
+          <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-1">Conta Corrente</div>
+          <div class="font-display text-2xl text-[#F5F0EB] tracking-tight">99865-3</div>
+        </div>
+      </div>
+
+      <!-- PIX -->
+      <div class="p-5 border border-[#C17F59]/40 rounded-sm bg-[#C17F59]/5 relative">
+        <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-1">Chave PIX</div>
+        <div class="flex items-center justify-between gap-4">
+          <div class="font-display text-2xl text-[#D4A07A] tracking-tight">85999297444</div>
+          <button onclick="copiarPix()"
+                  id="copy-pix-btn"
+                  class="flex items-center gap-2 text-xs tracking-widest uppercase text-[#C17F59] hover:text-[#D4A07A] transition-colors font-manrope border border-[#C17F59]/30 rounded-full px-4 py-2 hover:border-[#C17F59] hover:bg-[#C17F59]/10 transition-all duration-300">
+            <iconify-icon icon="solar:copy-linear" class="text-base"></iconify-icon>
+            <span id="copy-pix-text">Copiar</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- QR Code -->
+    <div class="flex flex-col items-center gap-4">
+      <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope">QR Code PIX</div>
+      <div class="relative p-4 bg-white rounded-sm inline-block shadow-[0_0_40px_rgba(193,127,89,0.2)]">
+        <img src="data/qrcode-pix.png"
+             alt="QR Code para pagamento via PIX — IPNova Eusébio"
+             width="180" height="180"
+             class="block"
+             loading="lazy"
+             onerror="this.outerHTML='<div style=\'width:180px;height:180px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;\'><div style=\'text-align:center;padding:1rem;\'><div style=\'font-size:0.6rem;color:#0F0F0E;font-family:Manrope,sans-serif;letter-spacing:0.1em;text-transform:uppercase;line-height:1.8;\'>PIX<br>85999297444</div></div></div>'">
+      </div>
+      <p class="text-xs text-[#7A776A] font-manrope text-center">
+        Escaneie o código com o app do seu banco
+      </p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     MODAL: PEQUENOS GRUPOS
+     Acionado pelo link de navegação via openModal('modal-pgs')
+════════════════════════════════════════════════════════════ -->
+<div id="modal-pgs" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pgs-title">
+  <div class="modal-box max-w-2xl w-full" style="max-height:90vh;overflow-y:auto;">
+
+    <!-- Fechar -->
+    <button onclick="closeModal('modal-pgs')"
+            aria-label="Fechar modal"
+            style="position:sticky;top:0;float:right;"
+            class="w-9 h-9 rounded-full border border-[#C17F59]/30 flex items-center justify-center text-[#9C9789] hover:text-[#F5F0EB] hover:border-[#C17F59] hover:bg-[#C17F59]/10 transition-all duration-300 z-10 mb-4 ml-auto">
+      <iconify-icon icon="solar:close-circle-linear" class="text-lg"></iconify-icon>
+    </button>
+
+    <div style="clear:both;">
+      <!-- Eyebrow -->
+      <div class="section-eyebrow">
+        <span></span>Comunidade
+      </div>
+
+      <h2 id="pgs-title" class="font-display text-3xl md:text-4xl tracking-tight font-normal text-[#F5F0EB] leading-[1.05] mb-6">
+        Pequenos
+        <em class="text-[#D4A07A] not-italic">Grupos</em>
+      </h2>
+
+      <p class="text-[#9C9789] font-manrope text-sm leading-relaxed mb-8">
+        Sob a coordenação direta do nosso pastor titular,
+        <strong class="text-[#F5F0EB]">Pr. Gabriel Brasil</strong>, os Pequenos Grupos são a espinha
+        dorsal da nossa comunidade. Os grupos são formados geralmente a partir de afinidades de
+        perfil (casais, jovens, adultos, solteiros(as)), mas também temos grupos mistos.
+        As reuniões são semanais e seus participantes desfrutam de oração, comunhão e
+        estudo da Palavra.
+      </p>
+
+      <div class="text-[10px] tracking-[0.2em] uppercase text-[#C17F59] font-manrope mb-5">Grupos disponíveis</div>
+
+      <!-- Lista de PGs -->
+      <div class="space-y-1">
+
+        <!-- PG 1 -->
+        <div class="group border-b border-[#C17F59]/10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm">
+          <div class="flex items-center gap-5">
+            <div class="w-10 h-10 rounded-full border border-[#C17F59]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C17F59]/10 group-hover:border-[#C17F59] transition-all duration-500">
+              <span class="font-display text-sm text-[#C17F59]">1</span>
+            </div>
+            <div>
+              <div class="text-sm text-[#F5F0EB] font-manrope font-medium">PG Segunda-Feira</div>
+              <div class="text-xs text-[#9C9789] font-manrope mt-0.5">Falar com o Marcão</div>
+            </div>
+          </div>
+          <a href="https://wa.me/5585998889777"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-xs tracking-[0.1em] uppercase text-[#C17F59] hover:text-[#D4A07A] transition-colors font-manrope">
+            <iconify-icon icon="solar:phone-linear" class="text-base"></iconify-icon>
+            <span>85 98888-9777</span>
+          </a>
+        </div>
+
+        <!-- PG 2 -->
+        <div class="group border-b border-[#C17F59]/10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm">
+          <div class="flex items-center gap-5">
+            <div class="w-10 h-10 rounded-full border border-[#C17F59]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C17F59]/10 group-hover:border-[#C17F59] transition-all duration-500">
+              <span class="font-display text-sm text-[#C17F59]">2</span>
+            </div>
+            <div>
+              <div class="text-sm text-[#F5F0EB] font-manrope font-medium">PG Quinta-Feira</div>
+              <div class="text-xs text-[#9C9789] font-manrope mt-0.5">Falar com o Pastor Gabriel</div>
+            </div>
+          </div>
+          <a href="https://wa.me/5585998889660"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-xs tracking-[0.1em] uppercase text-[#C17F59] hover:text-[#D4A07A] transition-colors font-manrope">
+            <iconify-icon icon="solar:phone-linear" class="text-base"></iconify-icon>
+            <span>85 98888-9660</span>
+          </a>
+        </div>
+
+        <!-- PG 3 -->
+        <div class="group border-b border-[#C17F59]/10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm">
+          <div class="flex items-center gap-5">
+            <div class="w-10 h-10 rounded-full border border-[#C17F59]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C17F59]/10 group-hover:border-[#C17F59] transition-all duration-500">
+              <span class="font-display text-sm text-[#C17F59]">3</span>
+            </div>
+            <div>
+              <div class="text-sm text-[#F5F0EB] font-manrope font-medium">PG Quinta-Feira</div>
+              <div class="text-xs text-[#9C9789] font-manrope mt-0.5">Falar com o Daniel</div>
+            </div>
+          </div>
+          <a href="https://wa.me/5585998184974"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-xs tracking-[0.1em] uppercase text-[#C17F59] hover:text-[#D4A07A] transition-colors font-manrope">
+            <iconify-icon icon="solar:phone-linear" class="text-base"></iconify-icon>
+            <span>85 99818-4974</span>
+          </a>
+        </div>
+
+        <!-- PG 4 -->
+        <div class="group border-b border-[#C17F59]/10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm">
+          <div class="flex items-center gap-5">
+            <div class="w-10 h-10 rounded-full border border-[#C17F59]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C17F59]/10 group-hover:border-[#C17F59] transition-all duration-500">
+              <span class="font-display text-sm text-[#C17F59]">4</span>
+            </div>
+            <div>
+              <div class="text-sm text-[#F5F0EB] font-manrope font-medium">PG Sexta-Feira</div>
+              <div class="text-xs text-[#9C9789] font-manrope mt-0.5">Falar com o Italo</div>
+            </div>
+          </div>
+          <a href="https://wa.me/5585998884555"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-xs tracking-[0.1em] uppercase text-[#C17F59] hover:text-[#D4A07A] transition-colors font-manrope">
+            <iconify-icon icon="solar:phone-linear" class="text-base"></iconify-icon>
+            <span>85 99888-4555</span>
+          </a>
+        </div>
+
+        <!-- PG 5 -->
+        <div class="group py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#22211E] transition-colors duration-300 px-4 -mx-4 rounded-sm">
+          <div class="flex items-center gap-5">
+            <div class="w-10 h-10 rounded-full border border-[#8A9A7B]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#8A9A7B]/10 group-hover:border-[#8A9A7B] transition-all duration-500">
+              <span class="font-display text-sm text-[#8A9A7B]">5</span>
+            </div>
+            <div>
+              <div class="text-sm text-[#F5F0EB] font-manrope font-medium">PG Sábado</div>
+              <div class="text-xs text-[#9C9789] font-manrope mt-0.5">Para adolescentes · Falar com Levi</div>
+            </div>
+          </div>
+          <a href="https://wa.me/5585998882218"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-xs tracking-[0.1em] uppercase text-[#8A9A7B] hover:text-[#D4A07A] transition-colors font-manrope">
+            <iconify-icon icon="solar:phone-linear" class="text-base"></iconify-icon>
+            <span>85 99888-2218</span>
+          </a>
+        </div>
+
+      </div><!-- /lista PGs -->
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Dev / working files (not for production)
+design_system/
+assets/compressed.zip
+*.baixados
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Vercel
+.vercel/
+
+# Node (caso use no futuro)
+node_modules/
